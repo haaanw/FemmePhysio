@@ -1,12 +1,14 @@
+
 export type Language = 'en' | 'zh';
 
 export enum Category {
   PHYSIOLOGY = 'Physiology',
+  AESTHETICS = 'Aesthetics',
   TRAINING = 'Training',
   NUTRITION = 'Nutrition',
   WELLNESS = 'Wellness',
-  LIFESPAN = 'Lifespan',
-  ADVICE = 'Advice'
+  ADVICE = 'Advice',
+  SETTINGS = 'Settings'
 }
 
 export interface ContentSection {
@@ -24,6 +26,7 @@ export interface ContentSection {
   deepDive: string;
   references: string[];
   color: string;
+  infographic?: string;
 }
 
 export interface ChatMessage {
@@ -37,11 +40,24 @@ export interface CyclePhase {
   hormones: string;
   focus: string;
   nutrition: string;
+  energy: string;
+  symptoms: string;
 }
+
+export type FitnessGoal = 'health' | 'strength' | 'composition' | 'endurance' | 'flexibility';
 
 export interface UserProfile {
   ageRange: 'under40' | 'over40';
-  goal: 'health' | 'strength' | 'composition';
+  cycleStatus: 'regular' | 'irregular' | 'menopause' | 'pregnancy' | 'pcos';
+  currentPhase: 'menstruation' | 'follicular' | 'ovulation' | 'luteal' | 'unknown';
+  goals: FitnessGoal[];
+  fitnessLevel: 'beginner' | 'intermediate' | 'advanced';
+  diet: 'omnivore' | 'vegetarian' | 'vegan';
+  cuisine: string[];
+  otherCuisine?: string; // Added for custom cuisine input
+  height?: number; // cm
+  weight?: number; // kg
+  bodyFat?: number; // percentage (optional)
 }
 
 export interface PlanTemplate {

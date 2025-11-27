@@ -18,11 +18,11 @@ export const FoodGuide: React.FC<FoodGuideProps> = ({ language }) => {
   };
 
   return (
-    <div className="bg-white border border-gray-200 p-8 shadow-soft relative overflow-hidden mb-12">
+    <div className="bg-white border border-gray-200 p-8 shadow-soft relative overflow-hidden mb-12 transition-all duration-500 hover:shadow-hover">
       {/* Abstract Food Shapes (Klint inspired) */}
-      <div className="absolute -top-10 -right-10 w-40 h-40 bg-klint-yellow rounded-full opacity-20 pointer-events-none"></div>
-      <div className="absolute top-20 -left-10 w-24 h-24 bg-klint-orange rounded-full opacity-20 pointer-events-none"></div>
-      <div className="absolute bottom-10 right-20 w-16 h-16 border-4 border-klint-blue rounded-full opacity-20 pointer-events-none"></div>
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-klint-yellow rounded-full opacity-20 pointer-events-none animate-float"></div>
+      <div className="absolute top-20 -left-10 w-24 h-24 bg-klint-orange rounded-full opacity-20 pointer-events-none animate-float" style={{animationDelay: '1s'}}></div>
+      <div className="absolute bottom-10 right-20 w-16 h-16 border-4 border-klint-blue rounded-full opacity-20 pointer-events-none animate-spin-slow"></div>
 
       <div className="relative z-10">
         <h3 className="text-2xl font-serif text-brandt-dark mb-8 text-center">{labels.title}</h3>
@@ -32,13 +32,13 @@ export const FoodGuide: React.FC<FoodGuideProps> = ({ language }) => {
           <div className="inline-flex border border-gray-300 rounded-full p-1 bg-paper">
             <button
               onClick={() => setActiveTab('eat')}
-              className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${activeTab === 'eat' ? 'bg-klint-blue text-white shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
+              className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 active:scale-95 ${activeTab === 'eat' ? 'bg-klint-blue text-white shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
             >
               {labels.eat}
             </button>
             <button
               onClick={() => setActiveTab('avoid')}
-              className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${activeTab === 'avoid' ? 'bg-klint-orange text-white shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
+              className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 active:scale-95 ${activeTab === 'avoid' ? 'bg-klint-orange text-white shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
             >
               {labels.avoid}
             </button>
@@ -46,13 +46,15 @@ export const FoodGuide: React.FC<FoodGuideProps> = ({ language }) => {
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fadeIn">
+        <div key={activeTab} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fadeIn">
           {(activeTab === 'eat' ? data.eat : data.avoid).map((item, index) => (
             <div 
-              key={index} 
+              key={index}
+              style={{ animationDelay: `${index * 50}ms` }} 
               className={`
-                p-6 border-l-4 bg-paper/50 transition-all hover:bg-white hover:shadow-sm group
+                p-6 border-l-4 bg-paper/50 transition-all duration-300 hover:bg-white hover:shadow-md group animate-slideUp
                 ${activeTab === 'eat' ? 'border-klint-blue' : 'border-klint-orange'}
+                hover:-translate-y-1
               `}
             >
               <h4 className="font-bold text-brandt-dark mb-2 group-hover:text-black transition-colors">
